@@ -296,7 +296,7 @@ public class RenderPreviewPagesToolTests : IDisposable
 
         var envelope = Assert.IsType<TextContentBlock>(result.Content[0]);
         // Same camelCase envelope keys agents already parse from the other tools ({ok, data, error}) —
-        // this pins the SerializeEnvelope helper to McpJsonUtilities.DefaultOptions-compatible output.
+        // this pins the SerializeEnvelope helper to the options every tool's envelope uses (ToolJson.Options).
         Assert.StartsWith("{\"ok\":true,\"data\":{", envelope.Text);
         Assert.Contains("\"pdfPath\":", envelope.Text);
         Assert.Contains("\"effectiveDpi\":36", envelope.Text);

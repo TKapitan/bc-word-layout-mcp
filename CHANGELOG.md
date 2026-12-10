@@ -7,6 +7,33 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-10
+
+A patch release for a .NET security fix, plus the pending dependency updates. No tool, argument or
+response changed: every tool returns the same JSON as in 2.1.0.
+
+### Security
+
+- **`System.Text.Json` 11.0.0 → 11.0.1** (CVE-2026-128145, GHSA-jhxf-6qff-p2jg, high). Crafted JSON
+  sent for validation could use up the CPU, a denial of service. 2.1.0 shipped the affected version,
+  which came in through `Microsoft.Extensions.Hosting`; `Hosting` 11.0.1 brings the fixed one. The
+  server reads JSON only from the MCP client that started it, over stdio, so the exposure was low.
+- **The release zips bundle the .NET 10.0.16 runtime.** They are self-contained, and 2.1.0's were built
+  before the December .NET servicing release, so their runtime carries the same CVE, among others that
+  release fixes. The NuGet tool package (`dnx`, `dotnet tool`) runs on the machine's own .NET 10
+  runtime instead: update that to 10.0.16 or later.
+
+### Changed
+
+- **`ModelContextProtocol` SDK 2.4.0 → 2.4.1** (Dependabot #166). 2.4.1 writes `null` members where
+  2.4.0 omitted them (SDK #2067), which would have added `"error":null` to every success and
+  `"data":null` to every failure. The server now hands the SDK its own serializer options, the SDK's
+  defaults plus omitting nulls, so the envelopes keep their documented shape. The release's other fixes
+  (annotated content blocks, sampling data) touch nothing this server sends.
+- **`Microsoft.Extensions.Hosting` 11.0.0 → 11.0.1**, for the fix above.
+- Test-only: `xunit.runner.visualstudio` 4.0.1 → 4.0.2 (Dependabot #166), `coverlet.collector` 10.1.0 →
+  10.1.1 (Dependabot #165).
+
 ## [2.1.0] - 2026-11-16
 
 A minor release: two new tools (`insert_page_conditional_text`, `set_layout_theme`), theme colours, rule
