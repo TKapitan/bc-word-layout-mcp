@@ -7,6 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **`PDFtoImage` 5.4.0 → 6.0.0** (used by `render_pages`), plus test-only updates to
+  `Microsoft.NET.Test.Sdk` 18.13.0 and `xunit.runner.visualstudio` 4.0.2 (Dependabot #168). No tool,
+  argument or response changed.
+
 ## [2.1.1] - 2026-12-10
 
 A patch release for a .NET security fix, plus the pending dependency updates. No tool, argument or
