@@ -7,7 +7,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [2.1.1] - 2026-12-10
+## [2.1.1] - 2026-12-19
 
 A patch release for a .NET security fix, plus the pending dependency updates. No tool, argument or
 response changed: every tool returns the same JSON as in 2.1.0.
@@ -31,7 +31,10 @@ response changed: every tool returns the same JSON as in 2.1.0.
   defaults plus omitting nulls, so the envelopes keep their documented shape. The release's other fixes
   (annotated content blocks, sampling data) touch nothing this server sends.
 - **`Microsoft.Extensions.Hosting` 11.0.0 → 11.0.1**, for the fix above.
-- Test-only: `xunit.runner.visualstudio` 4.0.1 → 4.0.2 (Dependabot #166), `coverlet.collector` 10.1.0 →
+- **`PDFtoImage` 5.4.0 → 6.0.0** (used by `render_pages`), a major version bump (Dependabot #168). The
+  PDF rasterizer tests and the full suite pass on it.
+- Test-only: `Microsoft.NET.Test.Sdk` 18.12.0 → 18.13.0 and `xunit.runner.visualstudio` 4.0.1 → 4.0.2
+  (Dependabot #166, #168), `coverlet.collector` 10.1.0 →
   10.1.1 (Dependabot #165).
 
 ## [2.1.0] - 2026-11-16
