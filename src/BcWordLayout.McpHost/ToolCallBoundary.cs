@@ -37,7 +37,7 @@ namespace BcWordLayout.McpHost;
 /// path is just <c>$</c>, with no parameter name. <see cref="DescribeTypeMismatch"/> recovers the parameter
 /// — or, inside an object or array argument, the member or item (<c>columns[1].width</c>) — by re-reading each
 /// supplied argument into its parameter's CLR type with the SAME serializer options the binder uses
-/// (<see cref="McpJsonUtilities.DefaultOptions"/>), so the diagnosis cannot disagree with the binding it
+/// (<see cref="ToolJson.Options"/>), so the diagnosis cannot disagree with the binding it
 /// explains.</item>
 /// <item>An explicit <c>null</c> for a string parameter is NOT a binding failure: the binder passes it
 /// through, so each tool's own parser handles it (an optional enum-like string's null means its documented
@@ -100,7 +100,7 @@ internal static class ToolCallBoundary
     /// </summary>
     internal static IMcpServerBuilder WithBcWordLayoutTools(this IMcpServerBuilder builder) =>
         builder
-            .WithToolsFromAssembly(typeof(ToolCallBoundary).Assembly)
+            .WithToolsFromAssembly(typeof(ToolCallBoundary).Assembly, ToolJson.Options)
             .WithListConstraintsOnItems()
             .WithRequestFilters(filters => filters.AddCallToolFilter(Filter));
 
@@ -560,7 +560,7 @@ internal static class ToolCallBoundary
             return null;
         }
 
-        var naming = McpJsonUtilities.DefaultOptions.PropertyNamingPolicy;
+        var naming = ToolJson.Options.PropertyNamingPolicy;
         var properties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
             .ToDictionary(p => naming?.ConvertName(p.Name) ?? p.Name, StringComparer.Ordinal);
 
@@ -605,7 +605,7 @@ internal static class ToolCallBoundary
     {
         try
         {
-            JsonSerializer.Deserialize(value, type, McpJsonUtilities.DefaultOptions);
+            JsonSerializer.Deserialize(value, type, ToolJson.Options);
             return true;
         }
         catch (JsonException)
@@ -686,7 +686,7 @@ internal static class ToolCallBoundary
         [
             new TextContentBlock
             {
-                Text = JsonSerializer.Serialize(ToolResponse.Failure(code, message, hint), McpJsonUtilities.DefaultOptions),
+                Text = JsonSerializer.Serialize(ToolResponse.Failure(code, message, hint), ToolJson.Options),
             },
         ],
     };

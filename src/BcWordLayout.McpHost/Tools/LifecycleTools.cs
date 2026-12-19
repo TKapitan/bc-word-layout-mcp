@@ -4,7 +4,6 @@ using System.Text.Json;
 using BcWordLayout.Domain;
 using BcWordLayout.Merge;
 using BcWordLayout.Render;
-using ModelContextProtocol;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
 using static BcWordLayout.McpHost.Tools.ToolGuards;
@@ -1022,10 +1021,10 @@ public static class LifecycleTools
 
     /// <summary>
     /// Serializes a <see cref="ToolResponse"/> to a text content block with the SAME serializer options
-    /// the SDK itself applies to every other tool's returned envelope (<see cref="McpJsonUtilities.DefaultOptions"/>
-    /// is documented as the default for "other types" marshaling) — so this tool's JSON half is
-    /// byte-for-byte the shape agents already parse from its siblings.
+    /// the SDK itself applies to every other tool's returned envelope (<see cref="ToolJson.Options"/>,
+    /// handed to the SDK when the tools are registered) — so this tool's JSON half is byte-for-byte the
+    /// shape agents already parse from its siblings.
     /// </summary>
     private static TextContentBlock SerializeEnvelope(ToolResponse envelope) =>
-        new() { Text = JsonSerializer.Serialize(envelope, McpJsonUtilities.DefaultOptions) };
+        new() { Text = JsonSerializer.Serialize(envelope, ToolJson.Options) };
 }
